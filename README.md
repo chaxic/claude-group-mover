@@ -22,4 +22,8 @@ Remove the patch before reporting a Claude Code bug.
 ## Develop
 
 - `npm test` tests against copies of the Claude Code versions installed in `~/.vscode/extensions`.
-- `npx @vscode/vsce package --skip-license --allow-missing-repository` builds the `.vsix`.
+- `npx @vscode/vsce package --allow-missing-repository` builds the `.vsix`.
+
+## License
+
+[MIT](LICENSE)
