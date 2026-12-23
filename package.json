@@ -1,0 +1,93 @@
+{
+  "name": "claude-group-mover",
+  "displayName": "Claude Group Mover",
+  "description": "Drag and drop Claude Code's session groups, or move them to the top or bottom. Unofficial: patches the installed Claude Code extension.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeGroupMover.apply",
+        "category": "Claude Group Mover",
+        "title": "Set Up (Apply Patch)",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "claudeGroupMover.remove",
+        "category": "Claude Group Mover",
+        "title": "Remove Patch"
+      },
+      {
+        "command": "claudeGroupMover.moveTop",
+        "category": "Claude Group Mover",
+        "title": "Move to Top"
+      },
+      {
+        "command": "claudeGroupMover.moveBottom",
+        "category": "Claude Group Mover",
+        "title": "Move to Bottom"
+      },
+      {
+        "command": "claudeGroupMover.reload",
+        "category": "Claude Group Mover",
+        "title": "Reload to Finish",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "webview/context": [
+        {
+          "command": "claudeGroupMover.moveTop",
+          "when": "webviewId == 'claudeVSCodeSessionsList' && claudeSessionList =~ / moveTop /",
+          "group": "2_edit@6"
+        },
+        {
+          "command": "claudeGroupMover.moveBottom",
+          "when": "webviewId == 'claudeVSCodeSessionsList' && claudeSessionList =~ / moveBottom /",
+          "group": "2_edit@7"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "claudeGroupMover.moveTop",
+          "when": "false"
+        },
+        {
+          "command": "claudeGroupMover.moveBottom",
+          "when": "false"
+        },
+        {
+          "command": "claudeGroupMover.reload",
+          "when": "claudeGroupMover.step == reload"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "claudeGroupMover.apply",
+          "when": "view == claudeVSCodeSessionsList && claudeGroupMover.step == setup",
+          "group": "navigation@0"
+        },
+        {
+          "command": "claudeGroupMover.reload",
+          "when": "view == claudeVSCodeSessionsList && claudeGroupMover.step == reload",
+          "group": "navigation@0"
+        }
+      ]
+    }
+  }
+}
